@@ -1,4 +1,4 @@
-US solar facilities of 1 MW DC or more, about 6,600 sites with location, capacity, year online and design, from the USGS database. Facilities that began operating in 2024 total a record 29.6 GW, and Texas has slightly more capacity than California. Updated annually (checked monthly for new USGS releases).
+US solar farms that began operating in 2024 total a record 29.6 GW, and Texas now has slightly more large-scale solar capacity than California. This dataset lists about 6,600 US solar facilities of 1 MW DC or more, with location, capacity, year online and design, from the USGS.
 
 ## What stands out
 
