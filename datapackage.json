@@ -1,0 +1,227 @@
+{
+  "name": "us-solar-farms",
+  "title": "US large-scale solar farms",
+  "description": "US solar facilities of 1 MW DC or more, about 6,600 sites with location, capacity, year online and design, from the USGS. Facilities that began operating in 2024 total a record 29.6 GW, and Texas has slightly more capacity than California.",
+  "keywords": [
+    "us solar farms",
+    "solar power plants",
+    "utility scale solar",
+    "uspvdb",
+    "solar capacity by state",
+    "photovoltaic"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain: a USGS (US government) database, with Lawrence Berkeley National Laboratory.",
+      "path": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    }
+  ],
+  "sources": [
+    {
+      "title": "USGS, United States Large-Scale Solar Photovoltaic Database (USPVDB), v4.0 (14 April 2026)",
+      "path": "https://energy.usgs.gov/uspvdb/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 500,
+    "gate": {
+      "resources": {
+        "farms": {
+          "minRows": 6000,
+          "key": "case_id"
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/us-solar-farms.csv",
+      "name": "farms",
+      "title": "US solar photovoltaic facilities of 1 MW DC or more",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "case_id"
+        ],
+        "fields": [
+          {
+            "name": "case_id",
+            "type": "string",
+            "description": "USPVDB facility id."
+          },
+          {
+            "name": "eia_id",
+            "type": "string",
+            "description": "EIA plant id, where matched."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Facility name."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State (two-letter code)."
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "County."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude of a representative point of the array (NAD83)."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude."
+          },
+          {
+            "name": "year_online",
+            "type": "integer",
+            "description": "Year the facility began operating."
+          },
+          {
+            "name": "capacity_ac_mw",
+            "type": "number",
+            "description": "Capacity, megawatts AC.",
+            "unit": "MW"
+          },
+          {
+            "name": "capacity_dc_mw",
+            "type": "number",
+            "description": "Capacity, megawatts DC.",
+            "unit": "MW"
+          },
+          {
+            "name": "area_m2",
+            "type": "number",
+            "description": "Area of the facility's arrays and equipment from imagery, square metres.",
+            "unit": "m2"
+          },
+          {
+            "name": "mounting",
+            "type": "string",
+            "description": "Panel mounting: fixed-tilt, single-axis or dual-axis tracking."
+          },
+          {
+            "name": "system_type",
+            "type": "string",
+            "description": "ground, rooftop or canopy."
+          },
+          {
+            "name": "battery",
+            "type": "boolean",
+            "description": "true where the site has battery storage; empty where none is recorded."
+          },
+          {
+            "name": "site_type",
+            "type": "string",
+            "description": "greenfield, landfill, superfund or other previously contaminated (PCSC) site."
+          },
+          {
+            "name": "agrivoltaic",
+            "type": "string",
+            "description": "Agrivoltaic use (grazing, crops, ecosystem services 'es') or non-agrivoltaic."
+          },
+          {
+            "name": "community_solar",
+            "type": "boolean",
+            "description": "true for community solar projects; empty otherwise."
+          },
+          {
+            "name": "power_region",
+            "type": "string",
+            "description": "Balancing authority or power region code."
+          },
+          {
+            "name": "image_date",
+            "type": "string",
+            "description": "Date of the imagery used to digitise the site (YYYYMMDD)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "added",
+      "title": "Solar farms that began operating in 2024 total a record 30 GW; most US capacity came online since 2020",
+      "description": "Capacity of US solar facilities (1 MW DC or more) by the year they began operating, gigawatts AC, 2005-2024 (USGS USPVDB v4.0; 2025 is incomplete and not shown). 93 of the 132 GW in the database began operating in 2020 or later.",
+      "resources": [
+        "farms"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.year_online)",
+            "as": "y"
+          },
+          {
+            "filter": "datum.y >= 2005 && datum.y <= 2024"
+          },
+          {
+            "calculate": "toNumber(datum.capacity_ac_mw) / 1000",
+            "as": "gw"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "gw",
+                "as": "added"
+              }
+            ],
+            "groupby": [
+              "y"
+            ]
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "labelExpr": "datum.label % 5 === 0 ? datum.label : ''"
+            }
+          },
+          "y": {
+            "field": "added",
+            "type": "quantitative",
+            "title": "Capacity (gigawatts, AC)"
+          },
+          "tooltip": [
+            {
+              "field": "y",
+              "title": "Year"
+            },
+            {
+              "field": "added",
+              "title": "GW AC",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
