@@ -1,10 +1,10 @@
-US solar farms that began operating in 2024 total a record 29.6 GW, and Texas now has slightly more large-scale solar capacity than California. This dataset lists about 6,600 US solar facilities of 1 MW DC or more, with location, capacity, year online and design, from the USGS.
+US solar farms that began operating in 2024 total a record 29.6 GW AC, and Texas now has slightly more large-scale solar capacity than California. This dataset lists about 6,600 US solar facilities of 1 MW DC or more, with location, capacity, year online and design, from the USGS.
 
 ## What stands out
 
 - **A boom since 2020.** Of the 132 GW AC of capacity in the database, 93 GW belongs to facilities that began operating in 2020 or later; those that began in 2024 total 29.6 GW, the largest year.
 - **Texas edges out California.** In this database Texas has 23.0 GW AC and California 22.9 GW, followed by Florida (11.6 GW) and North Carolina (6.7 GW).
-- **Bigger farms.** The largest are Gemini Solar in Nevada (690 MW AC, 2024), Double Back Diamond in Illinois (593 MW, 2024) and Topaz Solar Farm in California (586 MW, 2014).
+- **Bigger farms.** The largest single entries are Gemini Solar in Nevada (690 MW AC, 2024), Double Back Diamond in Illinois (593 MW, 2024) and Topaz Solar Farm in California (586 MW, 2014). Some projects are listed in parts and add up to more: the four Sun Streams entries in Arizona come to 823 MW, and the nine Edwards Sanborn ones in California to 809 MW.
 
 ## Data
 
